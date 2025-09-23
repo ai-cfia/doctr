@@ -37,6 +37,9 @@ def init_predictor(request: KIEIn | OCRIn | RecognitionIn | DetectionIn) -> Call
     params = request.model_dump()
     bin_thresh = params.pop("bin_thresh", None)
     box_thresh = params.pop("box_thresh", None)
+    # Remove page range parameters as they're not needed for predictor initialization
+    params.pop("pg_start", None)
+    params.pop("pg_end", None)
     if isinstance(request, (OCRIn, RecognitionIn, DetectionIn)):
         predictor = ocr_predictor(pretrained=True, **params)
         predictor.det_predictor.model.postprocessor.bin_thresh = bin_thresh
